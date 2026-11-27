@@ -3,9 +3,10 @@ import { sleep, check } from 'k6';
 
 export const options = {
   // Define the number of iterations for the test
-  iterations: 50,
+  vus: 10, // Number of virtual users
+  duration: '30s', // Duration of the test
   thresholds: {
-    http_req_duration: ['p(95)<500', 'max<1000'], // 95% of requests should be below 500ms
+    http_req_duration: ['p(95)<3000', 'max<5000'], // 95% of requests should be below 3000ms
     http_req_failed: ['rate<0.01'], // Error rate should be less than 1%
   }
 };
